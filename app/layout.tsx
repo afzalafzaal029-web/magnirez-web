@@ -1,0 +1,104 @@
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { Footer } from "@/components/footer";
+import { Navbar } from "@/components/navbar";
+import { StructuredData } from "@/components/structured-data";
+import { siteUrl } from "@/lib/site-config";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const title =
+  "Magnirez — Native C++20 FFmpeg 4K/8K Video Upscaler CLI";
+const description =
+  "Magnirez, Windows x64 CLI built directly on FFmpeg C APIs. Hardware-first NVENC/QSV/AMF encoding with automatic CPU fallback, Lanczos scaling, atomic output, and documented benchmarks.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  applicationName: "video_upscaler",
+  category: "technology",
+  alternates: {
+    canonical: "/",
+  },
+  keywords: [
+    "FFmpeg",
+    "C++20",
+    "video upscaler",
+    "4K",
+    "8K",
+    "NVENC",
+    "QSV",
+    "AMF",
+    "Windows CLI",
+    "libswscale",
+    "Lanczos",
+    "video encoding",
+  ],
+  authors: [{ name: "Magnirez" }],
+  creator: "Afzaal Chandio",
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "Magnirez",
+    url: "/",
+    title,
+    description,
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "dark light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
+  ],
+};  
+
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"){document.documentElement.classList.remove("dark");}else if(t==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();`;
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <a
+          href="#main-content"
+          className="sr-only z-[60] rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <div className="flex flex-1 flex-col">{children}</div>
+        <Footer />
+        <StructuredData />
+      </body>
+    </html>
+  );
+}
