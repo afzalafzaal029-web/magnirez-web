@@ -6,6 +6,7 @@
 export type Evidence = "Code" | "Measured" | "Code + Measured" | "Gap";
 
 export const navLinks = [
+  { label: "Upscale", href: "/#upscale" },
   { label: "Architecture", href: "/#architecture" },
   { label: "CLI", href: "/#cli" },
   { label: "Benchmarks", href: "/#benchmarks" },
@@ -52,6 +53,20 @@ export const heroPipeline = [
   { step: "04", label: "CPU fallback" },
   { step: "05", label: "Lanczos scale" },
   { step: "06", label: "Atomic MP4/MKV 4K" },
+] as const;
+
+export const upscaleDemo = {
+  eyebrow: "Resolution demo",
+  title: "360p in. 4K out. Drag to compare.",
+  description:
+    "The left side renders the 360p source at coarse pixel scale; the right side renders the same scene with the fine detail a 4K Lanczos pass targets. An illustrative comparison, not a measured frame.",
+  note: "The real pipeline decodes on the CPU, scales with libswscale Lanczos flags, and keeps the encoder hardware-first.",
+} as const;
+
+export const upscaleFacts = [
+  { label: "Scale", value: "6×", detail: "640×360 → 4K" },
+  { label: "Kernel", value: "Lanczos", detail: "libswscale" },
+  { label: "Pipeline", value: "CPU", detail: "decode + scale" },
 ] as const;
 
 export const releaseHashes = [

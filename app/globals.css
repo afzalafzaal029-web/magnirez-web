@@ -103,12 +103,31 @@ body {
   }
 }
 
+@keyframes sticky-bar-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sticky-bar-enter {
+  animation: sticky-bar-enter 0.22s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .terminal-cursor {
+    animation: none;
+  }
+
+  .sticky-bar-enter {
     animation: none;
   }
 

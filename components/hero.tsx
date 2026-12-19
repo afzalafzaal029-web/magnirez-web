@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Download } from "lucide-react";
+import { Code2, Download, Layers, Package, ShieldCheck } from "lucide-react";
 import {
   hero,
   heroPipeline,
@@ -7,12 +7,36 @@ import {
   heroStats,
 } from "@/lib/content";
 
+const heroHighlights = [
+  { Icon: Code2, label: "C++20 · FFmpeg C API" },
+  { Icon: Layers, label: "4,834 audited lines" },
+  { Icon: ShieldCheck, label: "20-point verification" },
+  { Icon: Package, label: "45.05 MB portable" },
+] as const;
+
 export function Hero() {
   return (
     <section id="overview" className="border-b border-border">
       <div className="mx-auto w-full max-w-6xl px-5 pt-16 pb-14 sm:px-6 sm:pt-24 sm:pb-20">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-14">
           <div className="min-w-0">
+            <ul
+              aria-label="Project summary"
+              className="mb-5 flex flex-wrap gap-1.5"
+            >
+              {heroHighlights.map(({ Icon, label }) => (
+                <li
+                  key={label}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 font-mono text-[10.5px] leading-4 text-muted"
+                >
+                  <Icon
+                    className="size-3 shrink-0 text-foreground/70"
+                    aria-hidden="true"
+                  />
+                  {label}
+                </li>
+              ))}
+            </ul>
             <p className="font-mono text-[12px] text-muted">{hero.eyebrow}</p>
             <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-5xl lg:text-[3.5rem]">
               {hero.title}

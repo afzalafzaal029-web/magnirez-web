@@ -34,10 +34,12 @@ export function Navbar() {
           <ThemeToggle />
           <Link
             href="/download"
-            className="hidden items-center gap-1.5 rounded-md bg-foreground px-3 py-1.5 text-[13px] font-medium text-background transition-colors duration-150 hover:bg-blue-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:inline-flex"
+            aria-label={`Download ${siteConfig.name} v${siteConfig.version}`}
+            title={`Download ${siteConfig.name} v${siteConfig.version}`}
+            className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-2.5 py-1.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <Download className="size-3.5" aria-hidden="true" />
-            Download
+            <span className="hidden sm:inline">Download</span>
           </Link>
           <MobileNav />
         </div>
