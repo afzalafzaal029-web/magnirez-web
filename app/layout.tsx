@@ -18,68 +18,107 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const title =
+const siteTitle =
   "Magnirez — Native C++20 FFmpeg 4K/8K Video Upscaler CLI";
-const description =
-  "Magnirez, Windows x64 CLI built directly on FFmpeg C APIs. Hardware-first NVENC/QSV/AMF encoding with automatic CPU fallback, Lanczos scaling, atomic output, and documented benchmarks.";
+
+const siteDescription =
+  "Magnirez is a native Windows x64 CLI built directly on FFmpeg C APIs. Hardware-first NVENC/QSV/AMF encoding with automatic CPU fallback, Lanczos scaling, atomic output replacement, and verified benchmarks.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title,
-  description,
-  applicationName: "video_upscaler",
+  title: siteTitle,
+  description: siteDescription,
+  applicationName: "Magnirez",
+  generator: "Afzaal Chandio",
   category: "technology",
   alternates: {
     canonical: "/",
+    languages: {
+      "en-US": "/",
+    },
   },
   keywords: [
+    "Magnirez",
+    "Afzaal Chandio",
     "FFmpeg",
+    "FFmpeg C API",
     "C++20",
+    "native C++ CLI",
     "video upscaler",
-    "4K",
-    "8K",
+    "4K upscaling",
+    "8K upscaling",
     "NVENC",
-    "QSV",
-    "AMF",
-    "Windows CLI",
+    "Intel QSV",
+    "AMD AMF",
+    "libx264",
+    "libx265",
     "libswscale",
-    "Lanczos",
+    "Lanczos scaling",
+    "Windows CLI",
+    "portable CLI",
     "video encoding",
   ],
-  authors: [{ name: "Magnirez" }],
+  authors: [
+    {
+      name: "Afzaal Chandio",
+      url: "https://portfolioafzaal.vercel.app",
+    },
+  ],
   creator: "Afzaal Chandio",
+  publisher: "Afzaal Chandio",
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Magnirez",
     url: "/",
-    title,
-    description,
+    title: siteTitle,
+    description: siteDescription,
+    images: [
+      {
+        url: "/magnirez.png",
+        width: 1200,
+        height: 630,
+        alt: "Magnirez — Native C++20 FFmpeg 4K/8K Video Upscaler CLI",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
-    title,
-    description,
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/magnirez.png"],
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  maximumScale: 5,
   colorScheme: "dark light",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fafafa" },
     { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
   ],
-};  
+};
 
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"){document.documentElement.classList.remove("dark");}else if(t==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
       lang="en"
